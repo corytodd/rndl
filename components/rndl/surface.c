@@ -135,9 +135,14 @@ static esp_err_t surface_draw_line(rndl_surface_t *surface, const rndl_line_t *l
     ESP_GOTO_ON_FALSE(surface && line && line_color, ESP_ERR_INVALID_ARG, err, TAG, "invalid argument");
     internal_surface_t *internal_surface = __containerof(surface, internal_surface_t, base);
 
-    // Integer Bresenham's line algorithm
+    // Line must not exceed surface bounds
     rndl_point_t p1 = line->start;
     rndl_point_t p2 = line->end;
+    const bool is_line_within_bounds = ((p1.x >= internal_surface->width) || (p1.y >= internal_surface->height) ||
+                                        (p2.x >= internal_surface->width) || (p2.y >= internal_surface->height));
+    ESP_GOTO_ON_FALSE(is_line_within_bounds, ESP_ERR_INVALID_ARG, err, TAG, "invalid argument");
+
+    // Integer Bresenham's line algorithm
     int dx = abs(p2.x - p1.x);
     int dy = abs(p2.y - p1.y);
     int sx = p1.x < p2.x ? 1 : -1;
