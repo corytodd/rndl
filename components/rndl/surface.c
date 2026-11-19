@@ -147,7 +147,7 @@ static esp_err_t surface_draw_line(rndl_surface_t *surface, const rndl_line_t *l
     int dy = abs(p2.y - p1.y);
     int sx = p1.x < p2.x ? 1 : -1;
     int sy = p1.y < p2.y ? 1 : -1;
-    int err = dx - dy;
+    int e = dx - dy;
 
     LOCK_SURFACE(internal_surface);
     while (true) {
@@ -156,13 +156,13 @@ static esp_err_t surface_draw_line(rndl_surface_t *surface, const rndl_line_t *l
         if (p1.x == p2.x && p1.y == p2.y) {
             break;
         }
-        int e2 = 2 * err;
+        int e2 = 2 * e;
         if (e2 > -dy) {
-            err -= dy;
+            e -= dy;
             p1.x += sx;
         }
         if (e2 < dx) {
-            err += dx;
+            e += dx;
             p1.y += sy;
         }
     }
