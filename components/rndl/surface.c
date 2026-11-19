@@ -180,7 +180,7 @@ static esp_err_t surface_draw_pixel(rndl_surface_t *surface, const rndl_point_t 
 
     // TODO: we could add a wrapping feature
     if (point->x >= internal_surface->width || point->y >= internal_surface->height) {
-        goto out;
+        goto err;
     }
     int rindex = internal_surface->led_driver->point_to_index(internal_surface->led_driver, point->x, point->y,
                                                               internal_surface->height);
