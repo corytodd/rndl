@@ -53,3 +53,14 @@ index. The Graphics API is responsible for pushing this buffer to the driver
 The Driver API is responsible for encoding and transmitting data to
 the target Hardware. Data is encoded into a wire format and then
 sent to the Hardware over an interface.
+
+## Building your Own
+
+- One https://eternaglo.com/product/eternaglo-pico/
+- One or more WS2812B panels
+  - 16x16 is recommended. If you use a different size, adjust the firmware and OpenSCAD models
+- 3D Printer
+  - Only PLA was tested
+  - [Baffle](mechanical/baffle.stl)
+  - [Base](mechanical/base.stl)
+  - [Shroud](mechanical/shroud.stl)

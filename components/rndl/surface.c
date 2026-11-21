@@ -86,8 +86,8 @@ static esp_err_t surface_draw_circle(rndl_surface_t *surface, const rndl_circle_
     ESP_GOTO_ON_FALSE(surface && circle && line_color, ESP_ERR_INVALID_ARG, err, TAG, "invalid argument");
     internal_surface_t *internal_surface = __containerof(surface, internal_surface_t, base);
 
-    // Jesko's Method
-    // https://en.wikipedia.org/wiki/Midpoint_circle_algorithm#Jesko's_Method
+    // Midpoint Loop algorithm
+    // https://en.wikipedia.org/wiki/Midpoint_circle_algorithm
     int x = circle->radius;
     int y = 0;
     int r_err = 1 - x;
